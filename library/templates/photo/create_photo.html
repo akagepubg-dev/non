@@ -1,0 +1,57 @@
+
+{% extends "base.html" %}
+
+{% block title %}Create Photo{% endblock %}
+
+{% block style %}
+
+.container {
+    max-width: 450px;
+    margin: 50px auto;
+    padding: 25px;
+    background: #222;
+    border-radius: 15px;
+}
+
+h1 {
+    text-align: center;
+}
+
+button {
+    background: #e1306c;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>Yangi rasm yuklash</h1>
+
+    <form method="POST"
+          action="{% url 'create_photo' %}"
+          enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Rasmni saqlash</button>
+
+    </form>
+
+</div>
+
+<br>
+
+<a href="{% url 'photo' %}">
+    <button>Orqaga</button>
+</a>
+
+{% endblock %}

@@ -1,0 +1,113 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<style>
+    .home-container {
+        max-width: 700px;
+        margin: 60px auto;
+        padding: 30px;
+        text-align: center;
+    }
+
+    .home-container h1 {
+        color: #ff5252;
+        font-size: 28px;
+        margin-bottom: 15px;
+    }
+
+    .home-container p {
+        color: #aaa;
+        margin-bottom: 35px;
+    }
+
+    .media-card {
+        background: #202020;
+        padding: 25px;
+        margin-bottom: 20px;
+        border: 1px solid #444;
+        border-radius: 18px;
+        transition: 0.3s;
+    }
+
+    .media-card:hover {
+        transform: translateY(-5px);
+        border-color: #ff5252;
+        box-shadow: 0 8px 20px #ff525222;
+    }
+
+    .media-card h2 {
+        color: white;
+        margin-bottom: 18px;
+    }
+
+    .media-card button {
+        width: 100%;
+        padding: 13px;
+        border: none;
+        border-radius: 25px;
+        background: linear-gradient(90deg, #e74c3c, #ff1744);
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .media-card button:hover {
+        transform: scale(1.04);
+        opacity: 0.85;
+    }
+
+    footer {
+        text-align: center;
+        color: #777;
+        padding: 25px;
+        border-top: 1px solid #333;
+        margin-top: 30px;
+    }
+</style>
+
+<div class="home-container">
+
+    <h1>🎬 MY MEDIA</h1>
+
+    <p>Media saytimizga xush kelibsiz!</p>
+
+    <div class="media-card">
+        <h2>🎵 Music</h2>
+        <form action="{% url 'audio' %}">
+            <button type="submit">Audiolarni ko'rish</button>
+        </form>
+    </div>
+
+    <div class="media-card">
+        <h2>🎥 Video</h2>
+        <form action="{% url 'video' %}">
+            <button type="submit">Videolarni ko'rish</button>
+        </form>
+    </div>
+
+    <div class="media-card">
+        <h2>📁 File</h2>
+        <form action="{% url 'file' %}">
+            <button type="submit">Fayllarni ko'rish</button>
+        </form>
+    </div>
+
+    <div class="media-card">
+        <h2>🖼️ Photo</h2>
+        <form action="{% url 'photo' %}">
+            <button type="submit">Photolarni ko'rish</button>
+        </form>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 MY MEDIA | Barcha huquqlar himoyalangan
+</footer>
+
+{% endblock %}

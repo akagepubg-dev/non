@@ -1,0 +1,103 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Files{% endblock %}
+
+{% block content %}
+
+<style>
+    body {
+        background: #111;
+        color: white;
+        font-family: Arial;
+    }
+
+    .container {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    .files-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+
+    .file-card, .empty {
+        background: #222;
+        padding: 25px;
+        border-radius: 15px;
+    }
+
+    img {
+        width: 100%;
+    }
+
+    button, .download {
+        background: #3498db;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+    .buttons {
+        text-align: center;
+        margin: 30px;
+    }
+</style>
+
+<header>
+    <h1 align="center">📁 MY FILES</h1>
+    <p align="center">Barcha fayllaringiz bir joyda!</p>
+</header>
+
+<div class="container">
+
+    <div class="files-list">
+
+        {% for i in files %}
+        <a href="{% url 'detail_file' i.pk %}">
+            <div class="file-card">
+            <h3>📄 {{ i.title }}</h3>
+
+            {% if i.file %}
+                <a href="{{ i.file.url }}" download class="download">
+                    ⬇ Faylni yuklab olish
+                </a>
+            {% else %}
+                <p>Fayl mavjud emas!</p>
+            {% endif %}
+        </div>
+        </a>
+
+        {% empty %}
+            <div class="empty">
+                Hozircha fayllar yo'q!
+            </div>
+        {% endfor %}
+
+    </div>
+
+    <div class="buttons">
+
+        <a href="{% url 'create_file' %}">
+            <button>➕ Yangi fayl qo'shish</button>
+        </a>
+
+        <a href="{% url 'home' %}">
+            <button>🏠 Asosiy oyna</button>
+        </a>
+
+    </div>
+
+</div>
+
+<footer align="center">
+    © 2026 MY MEDIA
+</footer>
+
+{% endblock %}

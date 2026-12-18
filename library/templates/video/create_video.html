@@ -1,0 +1,122 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Video yuklash{% endblock %}
+
+{% block content %}
+
+<style>
+    .container {
+        width: 100%;
+        max-width: 500px;
+        margin: 50px auto;
+        padding: 40px;
+        background: #202020;
+        border: 1px solid #444;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px #0008;
+        color: white;
+    }
+
+    .icon {
+        text-align: center;
+        font-size: 65px;
+        margin-bottom: 15px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #ff5252;
+        margin-bottom: 15px;
+        font-size: 28px;
+    }
+
+    .description {
+        text-align: center;
+        color: #999;
+        margin-bottom: 30px;
+    }
+
+    form p {
+        margin-bottom: 20px;
+        color: #ddd;
+    }
+
+    input, textarea, select {
+        width: 100%;
+        padding: 12px;
+        margin-top: 8px;
+        background: #111;
+        border: 1px solid #555;
+        border-radius: 10px;
+        color: white;
+    }
+
+    input:focus, textarea:focus {
+        border-color: #ff5252;
+        outline: none;
+    }
+
+    input[type="file"] {
+        cursor: pointer;
+    }
+
+    button, .back {
+        display: block;
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 25px;
+        color: white;
+        font-size: 16px;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .post {
+        background: linear-gradient(90deg, #e74c3c, #ff1744);
+        margin-top: 15px;
+    }
+
+    .back {
+        background: #333;
+        margin-top: 15px;
+    }
+
+    button:hover, .back:hover {
+        transform: scale(1.04);
+        opacity: 0.85;
+    }
+</style>
+
+<div class="container">
+
+    <div class="icon">🎬</div>
+
+    <h1>Yangi video qo'shing!</h1>
+
+    <p class="description">
+        O'zingiz yoqtirgan videoni yuklang
+    </p>
+
+    <form method="post" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="post">
+            🎥 Videoni yuklash
+        </button>
+
+    </form>
+
+    <a href="{% url 'video' %}" class="back">
+        ⬅ Orqaga qaytish
+    </a>
+
+</div>
+
+{% endblock %}
