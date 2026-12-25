@@ -80,25 +80,31 @@ class UpdateAudioView(LoginRequiredMixin, View):
             }
         )
 
-class VideoView(LoginRequiredMixin ,View):
+class VideoView(View):
     def get(self, request):
         videos = Video.objects.all()
-        return render(request, 'video/videos.html', {
-            'videos': videos
-        })
-
-class CreateVideoView(LoginRequiredMixin, View):
+        return render(
+            request,
+            'video/videos.html',
+            {
+                'videos': videos
+            }
+        )
+class CreateVideoView(View):
     def get(self, request):
         form = VideoForm()
-        return render(request, 'video/create_video.html', {
-            'form': form
-        })
-
+        return render(
+            request,
+            'video/create_video.html',
+            {
+                'form': form
+            }
+        )
     def post(self, request):
         form = VideoForm(request.POST, request.FILES)
         if form.is_valid():
             form.save()
-            return redirect('video')
+            return redirect('videos')
 
         return render(request, 'video/create_video.html', {
             'form': form

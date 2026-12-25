@@ -18,7 +18,6 @@
 
 .detail-container h1 {
     color: #e1306c;
-    margin-bottom: 25px;
 }
 
 .photo-wrapper {
@@ -44,7 +43,9 @@
 .detail-buttons {
     display: flex;
     justify-content: center;
-    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
 .detail-buttons a,
@@ -57,25 +58,9 @@
     cursor: pointer;
 }
 
-.back-btn {
-    background: #444;
-}
-
-.delete-btn {
-    background: #dc2626;
-}
-
-.detail-buttons button:hover,
-.detail-buttons a:hover {
-    opacity: 0.8;
-}
-
-@media(max-width: 600px) {
-    .detail-container {
-        margin: 15px;
-        padding: 20px;
-    }
-}
+.back-btn { background: #444; }
+.delete-btn { background: #dc2626; }
+.update-btn { background: #2563eb; }
 </style>
 
 <div class="detail-container">
@@ -102,17 +87,18 @@
             ← Orqaga
         </a>
 
+        <a href="{% url 'update_photo' photo.pk %}" class="update-btn">
+            ✏️ Yangilash
+        </a>
+
         <form method="POST" action="{% url 'delete_photo' photo.pk %}">
             {% csrf_token %}
-            <button class="delete-btn" onclick="return confirm('Rasmni o‘chirasizmi?')">
+            <button type="submit" class="delete-btn"
+                onclick="return confirm('Rasmni o‘chirasizmi?')">
                 🗑 Delete
             </button>
         </form>
-        <a href="{% url 'update_photo' photo.pk %}" >
-                  <button>
-                    yangilash
-                   </button>
-            </a>
+
     </div>
 
 </div>

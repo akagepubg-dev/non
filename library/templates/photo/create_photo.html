@@ -3,36 +3,59 @@
 
 {% block title %}Create Photo{% endblock %}
 
-{% block style %}
-
-.container {
-    max-width: 450px;
-    margin: 50px auto;
-    padding: 25px;
-    background: #222;
-    border-radius: 15px;
-}
-
-h1 {
-    text-align: center;
-}
-
-button {
-    background: #e1306c;
-    color: white;
-    padding: 12px 25px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-{% endblock %}
-
 {% block content %}
 
-<div class="container">
+<style>
+.create-container {
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 35px;
+    background: linear-gradient(145deg, #292929, #151515);
+    border-radius: 20px;
+    color: white;
+    box-shadow: 0 10px 30px #0008;
+}
 
-    <h1>Yangi rasm yuklash</h1>
+.create-container h1 {
+    text-align: center;
+    color: #e1306c;
+    margin-bottom: 25px;
+}
+
+.create-container input,
+.create-container textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    box-sizing: border-box;
+    background: #333;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 10px;
+}
+
+.create-container button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(45deg, #feda75, #d62976, #962fbf);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.create-container a {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #60a5fa;
+}
+</style>
+
+<div class="create-container">
+
+    <h1>📸 Yangi rasm yuklash</h1>
 
     <form method="POST"
           action="{% url 'create_photo' %}"
@@ -42,16 +65,12 @@ button {
 
         {{ form.as_p }}
 
-        <button type="submit">Rasmni saqlash</button>
+        <button type="submit">✨ Rasmni saqlash</button>
 
     </form>
 
+    <a href="{% url 'photo' %}">← Orqaga</a>
+
 </div>
-
-<br>
-
-<a href="{% url 'photo' %}">
-    <button>Orqaga</button>
-</a>
 
 {% endblock %}
